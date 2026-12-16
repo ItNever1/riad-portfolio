@@ -2,18 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
+import { LangSwitch, useLang } from "./Lang";
 
 const LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
-];
+  { key: "about", href: "#about" },
+  { key: "projects", href: "#projects" },
+  { key: "experience", href: "#experience" },
+  { key: "contact", href: "#contact" },
+] as const;
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 60, damping: 20 });
+  const { t } = useLang();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -46,27 +48,30 @@ export default function Nav() {
             </span>
           </a>
 
-          <div className="hidden items-center gap-7 md:flex">
+          <div className="hidden items-center gap-7 lg:flex">
             {LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 transition-colors duration-300 hover:text-white"
               >
-                {l.label}
+                {t.nav[l.key]}
               </a>
             ))}
           </div>
 
-          <a
-            href="#contact"
-            className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-4 py-1.5"
-          >
-            <span className="relative z-10 font-mono text-[10px] uppercase tracking-[0.22em] text-white transition-colors duration-300 group-hover:text-ink">
-              Hire me
-            </span>
-            <span className="absolute inset-0 translate-y-full rounded-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
-          </a>
+          <div className="flex items-center gap-3">
+            <LangSwitch />
+            <a
+              href="#contact"
+              className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-4 py-1.5"
+            >
+              <span className="relative z-10 font-mono text-[10px] uppercase tracking-[0.22em] text-white transition-colors duration-300 group-hover:text-ink">
+                {t.nav.hire}
+              </span>
+              <span className="absolute inset-0 translate-y-full rounded-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
+            </a>
+          </div>
         </nav>
       </header>
     </>

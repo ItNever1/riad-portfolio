@@ -1,7 +1,13 @@
+"use client";
+
 import Reveal from "./Reveal";
 import { SITE } from "@/lib/site";
+import { useLang } from "./Lang";
 
 export default function Contact() {
+  const { t } = useLang();
+  const c = t.contact;
+
   return (
     <section
       id="contact"
@@ -12,21 +18,18 @@ export default function Contact() {
 
       <div className="relative z-10 mx-auto max-w-3xl text-center">
         <Reveal>
-          <div className="mono-label">04 — Contact</div>
+          <div className="mono-label">{c.label}</div>
         </Reveal>
         <Reveal delay={120}>
           <h2 className="display mt-6 text-[clamp(2.4rem,7vw,5.5rem)] leading-[1.02] text-white">
-            Let&apos;s build something
             <span className="bg-gradient-to-r from-cyan to-electric bg-clip-text text-transparent">
-              {" "}
-              worth shipping.
+              {c.title}
             </span>
           </h2>
         </Reveal>
         <Reveal delay={240}>
           <p className="mx-auto mt-6 max-w-md text-[15px] leading-relaxed text-ice/60">
-            Have a website, bot or idea in mind? Write me — I answer fast and
-            deliver faster.
+            {c.subtitle}
           </p>
         </Reveal>
         <Reveal delay={340}>
@@ -38,14 +41,14 @@ export default function Contact() {
               className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-8 py-3.5 text-sm font-medium text-ink transition-transform duration-300 hover:scale-[1.03]"
             >
               <TelegramIcon />
-              Message on Telegram
+              {c.telegram}
             </a>
             <a
               href={SITE.email}
               className="inline-flex items-center gap-2.5 rounded-full border border-white/20 px-8 py-3.5 text-sm text-white transition-colors duration-300 hover:border-cyan/50 hover:text-cyan"
             >
               <MailIcon />
-              Email me
+              {c.email}
             </a>
             <a
               href={SITE.github}
@@ -54,17 +57,15 @@ export default function Contact() {
               className="inline-flex items-center gap-2.5 rounded-full border border-white/20 px-8 py-3.5 text-sm text-white transition-colors duration-300 hover:border-cyan/50 hover:text-cyan"
             >
               <GithubIcon />
-              GitHub
+              {c.github}
             </a>
           </div>
         </Reveal>
       </div>
 
       <footer className="relative z-10 mt-24 flex flex-col items-center justify-between gap-3 border-t border-line/60 pt-8 text-center md:flex-row md:text-left">
-        <span className="mono-label">
-          © 2026 {SITE.name} — {SITE.role}
-        </span>
-        <span className="mono-label">Baku · Azerbaijan 🇦🇿</span>
+        <span className="mono-label">{c.footer}</span>
+        <span className="mono-label">{c.location}</span>
       </footer>
     </section>
   );

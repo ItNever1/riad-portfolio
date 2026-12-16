@@ -5,17 +5,20 @@ import About from "@/components/About";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
+import { LangProvider } from "@/components/Lang";
 
 export default function Home() {
   return (
-    <main className="relative">
-      <Nav />
-      <Hero />
-      <Marquee />
-      <About />
-      <Projects />
-      <Experience />
-      <Contact />
-    </main>
+    <LangProvider>
+      <main className="relative">
+        <Nav />
+        <Hero />
+        <Marquee />
+        <About />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
+    </LangProvider>
   );
 }

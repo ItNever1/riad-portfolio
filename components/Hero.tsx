@@ -1,7 +1,13 @@
+"use client";
+
 import Reveal from "./Reveal";
 import { SITE } from "@/lib/site";
+import { useLang } from "./Lang";
 
 export default function Hero() {
+  const { t } = useLang();
+  const locale = t.hero;
+
   return (
     <section
       id="top"
@@ -20,7 +26,7 @@ export default function Hero() {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
             <span className="mono-label !text-emerald-300/90">
-              {SITE.resumeNote}
+              {locale.badge}
             </span>
           </div>
         </Reveal>
@@ -36,9 +42,7 @@ export default function Hero() {
 
         <Reveal delay={200}>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-ice/70 md:text-lg">
-            {SITE.age}-year-old professional full-stack developer from{" "}
-            {SITE.location.split(", ")[1]}, building premium websites and
-            automation that people actually use.
+            {locale.subtitle}
           </p>
         </Reveal>
 
@@ -48,7 +52,7 @@ export default function Hero() {
               href="#projects"
               className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-7 py-3 text-sm font-medium text-ink transition-transform duration-300 hover:scale-[1.03]"
             >
-              View projects
+              {locale.viewProjects}
               <span className="transition-transform duration-300 group-hover:translate-x-1">
                 →
               </span>
@@ -57,7 +61,7 @@ export default function Hero() {
               href="#contact"
               className="inline-flex items-center gap-3 rounded-full border border-white/20 px-7 py-3 text-sm text-white transition-colors duration-300 hover:border-cyan/50 hover:text-cyan"
             >
-              Get in touch
+              {locale.getInTouch}
             </a>
           </div>
         </Reveal>
@@ -65,11 +69,7 @@ export default function Hero() {
         {/* stat chips */}
         <Reveal delay={400}>
           <div className="mt-16 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line">
-            {[
-              ["6+", "Shipped projects"],
-              ["Excellent", "STEP IT diploma"],
-              ["100%", "Client satisfaction"],
-            ].map(([v, l]) => (
+            {locale.stats.map(([v, l]) => (
               <div key={l} className="bg-graphite/90 px-5 py-4 backdrop-blur">
                 <div className="display text-xl text-white md:text-2xl">{v}</div>
                 <div className="mono-label mt-1 !text-[9px]">{l}</div>
