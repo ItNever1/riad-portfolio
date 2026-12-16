@@ -110,7 +110,7 @@ export const PROJECTS: Project[] = [
       en: ["Property showcase", "District explorer", "Viewing request form"],
       ru: ["Витрина резиденций", "Обзор районов", "Форма просмотра"],
     },
-    demo: "https://nova-estates-rhuseynzade.vercel.app",
+    demo: "https://nova-estates.vercel.app",
     source: "https://github.com/ItNever1/nova-estates",
   },
   {
@@ -135,7 +135,7 @@ export const PROJECTS: Project[] = [
       en: ["Menu in ₼", "Bean tasting cards", "Steam animation"],
       ru: ["Меню в ₼", "Карточки зерна", "Анимация пара"],
     },
-    demo: "https://kohi-coffee-rhuseynzade.vercel.app",
+    demo: "https://kohi-coffee.vercel.app",
     source: "https://github.com/ItNever1/kohi-coffee",
   },
 ];
