@@ -2,6 +2,7 @@ import type { Lang } from "./i18n";
 
 export type Project = {
   id: string;
+  preview: string;
   index: string;
   title: string;
   year: string;
@@ -18,6 +19,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: "winston-rp-site",
+    preview: "/previews/winston.jpg",
     index: "01",
     title: "Winston Role Play",
     year: "2026",
@@ -42,6 +44,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "winston-rp-forum",
+    preview: "/previews/forum.jpg",
     index: "02",
     title: "Winston RP Forum",
     year: "2026",
@@ -66,6 +69,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "nexus",
+    preview: "/previews/nexus.jpg",
     index: "03",
     title: "NEXUS — Digital Universe",
     year: "2026",
@@ -90,6 +94,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "nova-estates",
+    preview: "/previews/nova.jpg",
     index: "04",
     title: "NOVA Estates",
     year: "2026",
@@ -115,6 +120,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "kohi-coffee",
+    preview: "/previews/kohi.jpg",
     index: "05",
     title: "KOHI Coffee",
     year: "2026",

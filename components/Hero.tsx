@@ -1,7 +1,9 @@
 "use client";
 
 import Reveal from "./Reveal";
-import { SITE } from "@/lib/site";
+import Magnetic from "./Magnetic";
+import Spotlight from "./Spotlight";
+import CountUp from "./CountUp";
 import { useLang } from "./Lang";
 
 export default function Hero() {
@@ -15,6 +17,7 @@ export default function Hero() {
     >
       {/* ambient background */}
       <div className="bg-grid absolute inset-0" />
+      <Spotlight />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-electric/15 blur-[140px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-[380px] w-[520px] rounded-full bg-cyan/10 blur-[120px]" />
 
@@ -47,32 +50,46 @@ export default function Hero() {
         </Reveal>
 
         <Reveal delay={300}>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-7 py-3 text-sm font-medium text-ink transition-transform duration-300 hover:scale-[1.03]"
-            >
-              {locale.viewProjects}
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-3 rounded-full border border-white/20 px-7 py-3 text-sm text-white transition-colors duration-300 hover:border-cyan/50 hover:text-cyan"
-            >
-              {locale.getInTouch}
-            </a>
+          <div className="mt-10 flex flex-wrap items-center gap-5">
+            <Magnetic>
+              <a
+                href="#projects"
+                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-8 py-3.5 text-sm font-medium text-ink transition-transform duration-300"
+              >
+                {/* shine sweep */}
+                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-cyan/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
+                <span className="relative">{locale.viewProjects}</span>
+                <span className="relative transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-3 rounded-full border border-white/20 px-8 py-3.5 text-sm text-white transition-colors duration-300 hover:border-cyan/50 hover:text-cyan"
+              >
+                {locale.getInTouch}
+              </a>
+            </Magnetic>
           </div>
         </Reveal>
 
         {/* stat chips */}
         <Reveal delay={400}>
           <div className="mt-16 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line">
-            {locale.stats.map(([v, l]) => (
-              <div key={l} className="bg-graphite/90 px-5 py-4 backdrop-blur">
-                <div className="display text-xl text-white md:text-2xl">{v}</div>
+            {locale.stats.map(([v, l], i) => (
+              <div
+                key={l}
+                className="group bg-graphite/90 px-5 py-4 backdrop-blur transition-colors duration-500 hover:bg-graphite"
+              >
+                <CountUp
+                  value={v}
+                  className="display text-xl text-white transition-colors duration-500 group-hover:text-cyan md:text-2xl"
+                />
                 <div className="mono-label mt-1 !text-[9px]">{l}</div>
+                <div className="mt-2 h-px w-0 bg-gradient-to-r from-cyan to-transparent transition-all duration-700 group-hover:w-full" />
+                {i === 0 && <span className="sr-only">projects</span>}
               </div>
             ))}
           </div>

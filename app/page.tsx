@@ -6,10 +6,12 @@ import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import { LangProvider } from "@/components/Lang";
+import SmoothScroll from "@/components/SmoothScroll";
 
 export default function Home() {
   return (
     <LangProvider>
+      <SmoothScroll />
       <main className="relative">
         <Nav />
         <Hero />

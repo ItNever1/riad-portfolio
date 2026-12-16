@@ -13,6 +13,7 @@ const LINKS = [
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState<string>("");
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 60, damping: 20 });
   const { t } = useLang();
@@ -22,6 +23,23 @@ export default function Nav() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // active section tracking
+  useEffect(() => {
+    const sections = LINKS.map((l) =>
+      document.querySelector(l.href)
+    ) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((s) => s && io.observe(s));
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -48,14 +66,23 @@ export default function Nav() {
             </span>
           </a>
 
-          <div className="hidden items-center gap-7 lg:flex">
+          <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 lg:flex">
             {LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 transition-colors duration-300 hover:text-white"
+                className={`relative rounded-full px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+                  active === l.href ? "text-ink" : "text-white/50 hover:text-white"
+                }`}
               >
-                {t.nav[l.key]}
+                {active === l.href && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-full bg-white"
+                    transition={{ type: "spring", stiffness: 300, damping: 26 }}
+                  />
+                )}
+                <span className="relative">{t.nav[l.key]}</span>
               </a>
             ))}
           </div>
